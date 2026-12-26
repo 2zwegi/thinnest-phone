@@ -66,7 +66,8 @@ The parts are in [docs/parts.md](docs/parts.md) and the build order is in [docs/
 | `cad/step/` | the whole phone and the main parts, for any CAD program |
 | `cad/stl/` | the main parts as meshes, good for a 3D-printed mock-up |
 | `cad/partdown/` | the editable source of every part (Partdown text, from Claude's 3D Builds) |
-| `docs/` | parts, build order, safety, and the 3D page |
+| `docs/` | parts, build order, safety |
+| `index.html`, `app.js` | the 3D page |
 | `viewer/` | source of the 3D page: run `npm install`, then `npm run build` |
 
 ## Help wanted
