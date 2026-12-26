@@ -1,0 +1,12 @@
+partdown 3
+part "Vibration motor" {
+  material "Motor" (density: 5500 kg/m3)
+  color "#b8bcc0"
+  bought
+  designation "Coin vibration motor 8 x 2.0 mm"
+  param t = 2 mm "Thickness"
+  // rough: typical coin motor size.
+  sketch plan on xz(-0.43 mm) { outline = circle(d: 8 mm, center: [-31 mm, 6.6 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Magnet steel" {
+  material "430 stainless" (density: 7700 kg/m3, modulus: 200000 MPa, yield: 260 MPa)
+  color "#d8b36a"
+  made by laser
+  or made by cut
+  param t = 0.25 mm "Thickness"
+  // A magnetic charger pulls on this. Cut in short pieces with gaps, so no current can run around a ring.
+  sketch plan on xz(-3.13 mm) { piece = offset((circle(r: 27.3 mm, center: [0, 27.7 mm]) - circle(r: 23.3 mm, center: [0, 27.7 mm])) & rect(10 mm, 8.6 mm, center: [25 mm, 22.9 mm]), -0.05 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

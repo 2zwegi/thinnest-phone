@@ -1,0 +1,13 @@
+partdown 3
+part "Battery current limiter" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2a2f35"
+  bought
+  designation "Buck-boost supply with a set input current limit of 0.6 A or less"
+  // rough: no part number; it is meant to hold the pack inside its rating while the supercapacitor feeds the peaks
+  param t = 0.8 mm "Thickness"
+  // Sits 1.52 mm behind the front face.
+  sketch plan on xz(-1.52 mm) { outline = rect(3 mm, 3 mm, center: [-27.2 mm, 21.5 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,67 @@
+partdown 3
+part "Metal frame" {
+  material "Maraging steel C300, aged" (density: 8000 kg/m3, modulus: 190000 MPa, yield: 1600 MPa)
+  color "#d9a79c"
+  made by machine
+  or made by print(process: "DMLS"), warning "Needs machining after, and the shop must prove its strength"
+  or made by machine, material "17-4 PH stainless, H900" (density: 7800 kg/m3, modulus: 197000 MPa, yield: 1170 MPa), warning "Bends for good at about 40% less load"
+  or made by machine, material "17-4 PH stainless, H1025" (density: 7800 kg/m3, modulus: 197000 MPa, yield: 1000 MPa), warning "Bends for good at about half the load"
+  or made by machine, material "Ti-6Al-4V", warning "Lighter, but bends at a lower load"
+  param width = 75.0 mm "Width"
+  param depth = 3.4 mm "Depth of the frame"
+  param floor = 0.35 mm in 0.3..0.45 mm "Mid plate between screen and battery"
+  param pocket = 0.83 mm in 0.8..0.9 mm "Depth of the screen pocket"
+
+  // Outer slab. The lower right corner is plastic, because metal blocks the antenna.
+  sketch slab_plan on xz { outline = rect(width, 164.0 mm, center: [0, 82.0 mm], corner: 3 mm) - rect(63 mm, 22.6 mm, center: [28.5 mm, 6.3 mm]) }
+  slab = extrude(slab_plan, depth, down: true)
+  // Seat for the black front sheet, so screen and border read as one surface.
+  sketch face_plan on xz { face = rect(73.1 mm, 162.1 mm, center: [0, 82.0 mm], corner: 2.05 mm) }
+  face_seat = cut(face_plan, depth: 0.13 mm)
+  // Breaks the sharp front and back edges.
+  front_edge = chamfer(edges(slab.start, slab.sides), 0.3 mm)
+  back_edge = chamfer(edges(slab.end, slab.sides), 0.25 mm)
+  color back_edge "#151515"
+  // Recess that the screen is glued into.
+  sketch pocket_plan on xz { pocket_area = rect(70.48 mm, 142.7 mm, center: [0 mm, 90.35 mm], corner: 0.4 mm) }
+  screen_pocket = cut(pocket_plan, depth: pocket)
+  // Shallow seat that sinks the back plates between the side rails.
+  sketch seat_plan on xz(-2.85 mm) { seat = rect(70.8 mm, 162.4 mm, center: [0, 82.0 mm], corner: 2.4 mm) }
+  back_seat = cut(seat_plan, depth: 10 mm)
+  // Two long battery bays with a stiff rib between them; the rails reach in under the edges of the screen.
+  sketch bay_plan on xz(-(pocket + floor)) { battery_area = rect(32.35 mm, 111.3 mm, center: [-17.425 mm, 93.15 mm], corner: 0.8 mm) + rect(32.15 mm, 111.3 mm, center: [17.325 mm, 93.15 mm], corner: 0.8 mm) }
+  battery_bays = cut(bay_plan, depth: 10 mm)
+  // Bay for the main board and the charging coil.
+  sketch board_plan on xz(-(pocket + floor)) { board_bay = rect(67.2 mm, 17.8 mm, center: [0 mm, 27.7 mm], corner: 1 mm) }
+  board_bay = cut(board_plan, depth: 10 mm)
+  // Chin room for the phone module, vibration motor and microphone.
+  sketch chin_plan on xz(-0.4 mm) { chin = rect(33.7 mm, 16.7 mm, center: [-18.85 mm, 9.25 mm], corner: [1.5 mm, 0, 0, 0]) - rect(120 mm, 6.5 mm, center: [0 mm, -1.75 mm]) }
+  chin_room = cut(chin_plan, depth: 10 mm)
+  // Top room for the thin speaker that makes the screen sound.
+  sketch top_plan on xz(-(pocket + floor)) { top_bay = rect(67.2 mm, 11.7 mm, center: [0 mm, 155.55 mm], corner: 1 mm) }
+  top_bay = cut(top_plan, depth: 10 mm)
+  // Opening in the plate, so the speaker can be glued to the back of the screen.
+  sketch piezo_plan on xz(-0.5 mm) { piezo_opening = rect(24 mm, 11.3 mm, center: [0 mm, 155.55 mm], corner: 1 mm) }
+  piezo_opening = cut(piezo_plan, depth: 2 mm)
+  // Lets the screen ribbon pass to the main board.
+  sketch ribbon_plan on xz(-0.5 mm) { ribbon = rect(26 mm, 1.6 mm, center: [0 mm, 19.9 mm], corner: 0.75 mm) }
+  ribbon_slot = cut(ribbon_plan, depth: 0.7 mm)
+  // Openings for the lined strips and the battery leads; their edges must be rounded and lined.
+  sketch strip_plan on xz(-1.25 mm) {
+    left_low = rect(1 mm, 2.4 mm, center: [-33.1 mm, 37.2 mm])
+    left_top = rect(1 mm, 2.6 mm, center: [-33.1 mm, 149.3 mm])
+    pack_gate_left = rect(5 mm, 2.4 mm, center: [-23.5 mm, 37.2 mm], corner: 0.6 mm)
+    pack_gate_right = rect(5 mm, 2.4 mm, center: [23.5 mm, 37.2 mm], corner: 0.6 mm)
+  }
+  strip_gates = cut(strip_plan, depth: 10 mm)
+  // Opening for the flat cable between the main board and the module board.
+  sketch flex_plan on xz(-0.9 mm) { flex_gate = rect(10 mm, 2.4 mm, center: [-22 mm, 18.2 mm], corner: 0.5 mm) }
+  flex_gate = cut(flex_plan, depth: 10 mm)
+  // Pocket for the glued tongue of the antenna corner.
+  sketch tongue_plan on xz(-1.2 mm) { tongue = rect(30 mm, 1.6 mm, center: [18 mm, 18.1 mm]) }
+  tongue_pocket = cut(tongue_plan, depth: 0.8 mm)
+  // Microphone hole in the front, the only hole.
+  sketch mic_plan on xz { mic_hole = circle(d: 0.9 mm, center: [-32.6 mm, 13.2 mm]) }
+  mic_hole = cut(mic_plan, depth: 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

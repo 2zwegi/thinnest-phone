@@ -1,0 +1,13 @@
+partdown 3
+part "Left battery heat sensor" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2a2f35"
+  bought
+  designation "10k NTC thermistor, 1.0 x 0.5 mm, on the pack strip, touching the lower end of the cell"
+  // rough: at the end nearest the charging coil; stops charging at 45 C and use at the limit the cell maker gives
+  param t = 0.5 mm "Thickness"
+  // Sits 1.48 mm behind the front face.
+  sketch plan on xz(-1.48 mm) { outline = rect(1 mm, 0.5 mm, center: [-12.625 mm, 41.05 mm], corner: 0.05 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

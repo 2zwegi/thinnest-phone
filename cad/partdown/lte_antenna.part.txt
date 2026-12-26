@@ -1,0 +1,13 @@
+partdown 3
+part "4G antenna" {
+  material "Antenna carrier" (density: 1200 kg/m3)
+  color "#d6b45c"
+  bought
+  designation "Flexible LTE antenna on a 31.5 x 5.5 x 1.5 mm carrier, with cable to U.FL"
+  // rough: no part number; must be tuned in the real case
+  param t = 1.5 mm "Thickness"
+  // Sits 0.75 mm behind the front face.
+  sketch plan on xz(-0.75 mm) { outline = rect(31.5 mm, 5.5 mm, center: [14.25 mm, 4.45 mm], corner: 0.5 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

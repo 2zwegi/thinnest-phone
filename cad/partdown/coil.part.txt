@@ -1,0 +1,17 @@
+partdown 3
+part "Charging coil" {
+  material "Ferrite and copper" (density: 4500 kg/m3)
+  color "#b5713f"
+  bought
+  designation "Wurth WE-WPCC 760308103206, 28.9 x 15.7 x 0.76 mm, 7.5 uH"
+  // rough: small coil: how well it charges on a normal pad is not tested
+  param t = 0.76 mm "Thickness"
+  // Sits 2.04 mm behind the front face.
+  sketch plan on xz(-2.04 mm) { outline = rect(28.9 mm, 15.7 mm, center: [0 mm, 27.7 mm], corner: 5 mm) }
+  body = extrude(plan, t, down: true)
+  // Shows the windings.
+  sketch turns_plan on body.end { turns = rect(26.5 mm, 13.3 mm, center: [0, 27.7 mm], corner: 5 mm) - rect(17 mm, 4 mm, center: [0, 27.7 mm], corner: 2 mm) }
+  turns = cut(turns_plan, depth: 0.08 mm)
+  color turns.floor "#d98a4e"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

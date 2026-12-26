@@ -1,0 +1,12 @@
+partdown 3
+part "Black front sheet" {
+  material "PET film" (density: 1380 kg/m3)
+  color "#17191b"
+  made by "Printed and cut by a film supplier"
+  or made by laser
+  param t = 0.1 mm "Thickness"
+  // One sheet that stops 1 mm inside the metal, so a thin pink rim shows all round: clear over the picture, black over the borders and the bottom strip.
+  sketch plan on xz(-0.02 mm) { outline = rect(73 mm, 162 mm, center: [0, 82.0 mm], corner: 2 mm) - circle(d: 0.8 mm, center: [-32.6 mm, 13.2 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

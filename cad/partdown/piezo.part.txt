@@ -1,0 +1,13 @@
+partdown 3
+part "Speaker behind the screen" {
+  material "Piezo ceramic" (density: 7600 kg/m3, modulus: 60000 MPa, ultimate: 60 MPa)
+  color "#d9c9a3"
+  bought
+  designation "TDK PiezoListen PHUA2010-049B, 20 x 10 x 0.49 mm, up to 24 V peak to peak"
+  // rough: glued to the back of the screen, which then makes the sound; loudness on this screen is not tested
+  param t = 0.49 mm "Thickness"
+  // Sits 0.76 mm behind the front face.
+  sketch plan on xz(-0.76 mm) { outline = rect(20 mm, 10 mm, center: [0 mm, 155.55 mm], corner: 0.2 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

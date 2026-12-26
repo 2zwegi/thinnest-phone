@@ -1,0 +1,13 @@
+partdown 3
+part "Battery protection board" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2f6b52"
+  bought
+  designation "1S protection board of the battery pack, 1.2 mm high"
+  // rough: size is an estimate
+  param t = 1.2 mm "Thickness"
+  // Sits 1.23 mm behind the front face.
+  sketch plan on xz(-1.23 mm) { outline = rect(15.1 mm, 3 mm, center: [-25.15 mm, 34.8 mm], corner: 0.3 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

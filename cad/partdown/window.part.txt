@@ -1,0 +1,36 @@
+partdown 3
+part "Charging window" {
+  material "G10 glass-epoxy" (density: 1850 kg/m3, modulus: 18000 MPa, ultimate: 260 MPa)
+  color "#e3bdb6"
+  made by machine
+  or made by laser, material "Polycarbonate sheet" (density: 1200 kg/m3), warning "Bends more"
+  param skin = 0.5 mm in 0.4..0.55 mm "Thickness"
+  sketch plan on xz(-2.9 mm) { outline = rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & (rect(120 mm, 35.25 mm, center: [0 mm, 35.375 mm]) + rect(56.9 mm, 23 mm, center: [-31.55 mm, 6.5 mm])) }
+  plate = extrude(plan, skin, down: true)
+  // Breaks the edge that a finger can reach.
+  soft_edge = chamfer(edges(plate.end, plate.sides), 0.15 mm)
+  // Very shallow line filled with black paint, so the outline shows; it adds no thickness.
+  sketch line_plan on xz(-3.35 mm) {
+    outline_line = offset(rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & (rect(120 mm, 35.25 mm, center: [0 mm, 35.375 mm]) + rect(56.9 mm, 23 mm, center: [-31.55 mm, 6.5 mm])), -0.2 mm) - offset(rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & (rect(120 mm, 35.25 mm, center: [0 mm, 35.375 mm]) + rect(56.9 mm, 23 mm, center: [-31.55 mm, 6.5 mm])), -1 mm)
+    ring_line = (circle(r: 23.2 mm, center: [0, 27.7 mm]) - circle(r: 22.2 mm, center: [0, 27.7 mm]))
+  }
+  black_lines = cut(line_plan, depth: 1 mm)
+  color black_lines.floor "#151515"
+  // Thin ledge that the steel back rests on and is glued to.
+  sketch ledge_plan on xz(-2.9 mm) { ledge = rect(70.5 mm, 4 mm, center: [0, 54.0 mm]) }
+  ledge = extrude(ledge_plan, 0.21 mm, down: true)
+  // Shallow pockets from outside for the steel that a magnetic charger grips.
+  sketch grip_plan on xz(-3.08 mm) {
+    grip_a = ((circle(r: 27.3 mm, center: [0, 27.7 mm]) - circle(r: 23.3 mm, center: [0, 27.7 mm])) & rect(10 mm, 8.4 mm, center: [25 mm, 32.4 mm]))
+    grip_b = ((circle(r: 27.3 mm, center: [0, 27.7 mm]) - circle(r: 23.3 mm, center: [0, 27.7 mm])) & rect(10 mm, 8.6 mm, center: [25 mm, 22.9 mm]))
+    grip_c = ((circle(r: 27.3 mm, center: [0, 27.7 mm]) - circle(r: 23.3 mm, center: [0, 27.7 mm])) & rect(10 mm, 8.4 mm, center: [-25 mm, 32.4 mm]))
+    grip_d = ((circle(r: 27.3 mm, center: [0, 27.7 mm]) - circle(r: 23.3 mm, center: [0, 27.7 mm])) & rect(10 mm, 8.6 mm, center: [-25 mm, 22.9 mm]))
+    grip_e = ((circle(r: 27.3 mm, center: [0, 27.7 mm]) - circle(r: 23.3 mm, center: [0, 27.7 mm])) & rect(15 mm, 17.6 mm, center: [-19.5 mm, 8.8 mm]))
+  }
+  grip_pockets = cut(grip_plan, depth: 1 mm)
+  // Light middle of the ring, where the charger goes.
+  sketch disc_plan on xz(-3.35 mm) { middle = circle(r: 22.18 mm, center: [0, 27.7 mm]) & (offset(rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & (rect(120 mm, 35.25 mm, center: [0 mm, 35.375 mm]) + rect(56.9 mm, 23 mm, center: [-31.55 mm, 6.5 mm])), -1.02 mm)) }
+  ring_middle = cut(disc_plan, depth: 1 mm)
+  color ring_middle.floor "#f7e6d6"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

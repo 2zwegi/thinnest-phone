@@ -1,0 +1,12 @@
+partdown 3
+part "Module heat sensor" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2a2f35"
+  bought
+  designation "10k NTC thermistor, 1.0 x 0.5 mm, beside the 4G module"
+  param t = 0.5 mm "Thickness"
+  // Sits 0.73 mm behind the front face.
+  sketch plan on xz(-0.73 mm) { outline = rect(0.5 mm, 1 mm, center: [-26.95 mm, 12.5 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

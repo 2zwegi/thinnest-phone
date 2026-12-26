@@ -1,0 +1,13 @@
+partdown 3
+part "Antenna socket" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#d6b45c"
+  bought
+  designation "U.FL antenna socket, about 3 x 3 x 1.25 mm"
+  // rough: typical size
+  param t = 1.25 mm "Thickness"
+  // Sits 0.73 mm behind the front face.
+  sketch plan on xz(-0.73 mm) { outline = rect(3 mm, 3 mm, center: [-6.1 mm, 14.7 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

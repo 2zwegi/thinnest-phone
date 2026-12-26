@@ -1,0 +1,12 @@
+partdown 3
+part "Insulation under the battery back" {
+  material "Polyimide and glue" (density: 1300 kg/m3)
+  color "#c98f3c"
+  made by cut
+  // rough: 0.05 mm Kapton, so a swollen cell never touches bare steel
+  param t = 0.05 mm "Thickness"
+  // Sits 2.84 mm behind the front face.
+  sketch plan on xz(-2.84 mm) { outline = rect(31.8 mm, 92 mm, center: [-17.35 mm, 102.6 mm], corner: 0.5 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

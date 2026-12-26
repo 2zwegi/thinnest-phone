@@ -1,0 +1,37 @@
+partdown 3
+part "Antenna corner" {
+  material "PA12"
+  color "#e3bdb6"
+  made by print(process: "SLS")
+  or made by print, material "PETG"
+  or made by machine, material "PEEK"
+  // Plastic corner, so the 4G antenna is not shut in metal.
+  sketch slab_plan on xz { outline = rect(75.0 mm, 164.0 mm, center: [0, 82.0 mm], corner: 3 mm) & rect(62.95 mm, 18.55 mm, center: [28.525 mm, 8.275 mm]) }
+  slab = extrude(slab_plan, 3.4 mm, down: true)
+  front_edge = chamfer(edges(slab.start, slab.sides), 0.3 mm)
+  back_edge = chamfer(edges(slab.end, slab.sides), 0.25 mm)
+  color back_edge "#151515"
+  color front_edge "#d9a79c"
+  color slab.sides "#d9a79c"
+  color slab.start "#d9a79c"
+  // Very shallow painted lines, the charging ring and its light middle; they add no thickness.
+  sketch line_plan on xz(-3.35 mm) {
+    outline_line = offset(rect(75.0 mm, 164.0 mm, center: [0, 82.0 mm], corner: 3 mm) & rect(62.95 mm, 18.55 mm, center: [28.525 mm, 8.275 mm]), -0.35 mm) - offset(rect(75.0 mm, 164.0 mm, center: [0, 82.0 mm], corner: 3 mm) & rect(62.95 mm, 18.55 mm, center: [28.525 mm, 8.275 mm]), -1.15 mm)
+    ring_line = (circle(r: 23.2 mm, center: [0, 27.7 mm]) - circle(r: 22.2 mm, center: [0, 27.7 mm]))
+  }
+  black_lines = cut(line_plan, depth: 1 mm)
+  color black_lines.floor "#151515"
+  sketch disc_plan on xz(-3.35 mm) { middle = circle(r: 22.18 mm, center: [0, 27.7 mm]) & rect(35.78 mm, 15.18 mm, center: [16.11 mm, 8.79 mm]) }
+  ring_middle = cut(disc_plan, depth: 1 mm)
+  color ring_middle.floor "#f7e6d6"
+  // Seat for the black front sheet.
+  sketch face_plan on xz { face = rect(73.1 mm, 162.1 mm, center: [0, 82.0 mm], corner: 2.05 mm) }
+  face_seat = cut(face_plan, depth: 0.13 mm)
+  // Antenna room, open towards the board and closed when glued on.
+  sketch room_plan on xz(-0.6 mm) { room = rect(41.1 mm, 15.4 mm, center: [15.55 mm, 8.7 mm], corner: [0, 1.6 mm, 0.5 mm, 0]) }
+  room = cut(room_plan, depth: 2.1 mm)
+  // Tongue that is glued into the metal frame.
+  sketch tongue_plan on xz(-1.25 mm) { tongue = rect(29.8 mm, 2.3 mm, center: [18 mm, 17.65 mm]) }
+  tongue = extrude(tongue_plan, 0.7 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

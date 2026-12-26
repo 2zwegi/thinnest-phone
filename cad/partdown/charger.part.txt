@@ -1,0 +1,13 @@
+partdown 3
+part "Slow battery charger" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2a2f35"
+  bought
+  designation "TI BQ25100, 10 to 250 mA linear charger, 4.20 V, 1.6 x 0.9 mm"
+  // rough: set to 200 mA; needs a separate 45 C hardware stop, because its own stop is at 60 C
+  param t = 0.6 mm "Thickness"
+  // Sits 1.52 mm behind the front face.
+  sketch plan on xz(-1.52 mm) { outline = rect(1.6 mm, 0.9 mm, center: [-24 mm, 20.45 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

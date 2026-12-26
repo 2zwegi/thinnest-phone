@@ -1,0 +1,13 @@
+partdown 3
+part "Burst supercapacitor" {
+  material "Supercapacitor pouch" (density: 1800 kg/m3)
+  color "#8a9aa5"
+  bought
+  designation "Thin supercapacitor, about 20 x 10 x 1.2 mm, 4.5 V, 20 mF or more"
+  // rough: no part number; it must feed the 2 A peaks
+  param t = 1.2 mm "Thickness"
+  // Sits 1.23 mm behind the front face.
+  sketch plan on xz(-1.23 mm) { outline = rect(20.2 mm, 10.4 mm, center: [23.1 mm, 155.6 mm], corner: 0.6 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

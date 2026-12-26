@@ -1,0 +1,13 @@
+partdown 3
+part "Screen power chip" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2a2f35"
+  bought
+  designation "AMOLED power supply chip with two rails, 3 x 3 mm"
+  // rough: no part number; must match the screen
+  param t = 0.8 mm "Thickness"
+  // Sits 1.52 mm behind the front face.
+  sketch plan on xz(-1.52 mm) { outline = rect(3 mm, 3 mm, center: [29.9 mm, 31.9 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

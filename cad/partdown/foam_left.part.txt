@@ -1,0 +1,12 @@
+partdown 3
+part "Battery foam" {
+  material "Soft polyurethane foam" (density: 320 kg/m3)
+  color "#5b5f63"
+  made by cut
+  // rough: spreads a press on the back and leaves room for swelling
+  param t = 0.2 mm "Thickness"
+  // Sits 2.49 mm behind the front face.
+  sketch plan on xz(-2.49 mm) { outline = rect(27.45 mm, 103 mm, center: [-17.125 mm, 94.9 mm], corner: 2 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

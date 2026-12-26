@@ -1,0 +1,12 @@
+partdown 3
+part "Window tape" {
+  material "Acrylic tape" (density: 1000 kg/m3)
+  color "#3b3d3f"
+  made by laser
+  or made by cut
+  param t = 0.05 mm "Thickness"
+  // Closed ring that should keep dust out and holds the back.
+  sketch plan on xz(-2.85 mm) { ring = (rect(70.4 mm, 162 mm, center: [0, 82.0 mm], corner: 2.2 mm) & (rect(120 mm, 35.05 mm, center: [0 mm, 35.375 mm]) + rect(56.8 mm, 23 mm, center: [-31.6 mm, 6.5 mm]))) - (rect(67.4 mm, 17.95 mm, center: [0 mm, 27.675 mm], corner: 1 mm) + rect(32.45 mm, 32.55 mm, center: [-17.425 mm, 53.725 mm], corner: 0.8 mm) + rect(32.25 mm, 32.55 mm, center: [17.325 mm, 53.725 mm], corner: 0.8 mm) + (rect(35.8 mm, 16.85 mm, center: [-17.9 mm, 9.225 mm]) - rect(120 mm, 6.45 mm, center: [0 mm, -1.775 mm])) + rect(10.2 mm, 2.5 mm, center: [-22 mm, 18.25 mm])) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

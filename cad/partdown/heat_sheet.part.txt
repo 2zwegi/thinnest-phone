@@ -1,0 +1,11 @@
+partdown 3
+part "Heat spreading sheet" {
+  material "Graphite" (density: 1900 kg/m3)
+  color "#4a4d50"
+  made by cut
+  param t = 0.05 mm "Thickness"
+  // Sits 2.67 mm behind the front face.
+  sketch plan on xz(-2.67 mm) { outline = rect(17.7 mm, 15.68 mm, center: [-17.65 mm, 9.56 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

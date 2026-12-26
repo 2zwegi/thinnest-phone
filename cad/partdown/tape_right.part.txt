@@ -1,0 +1,12 @@
+partdown 3
+part "Battery tape and insulation" {
+  material "Polyimide and glue" (density: 1300 kg/m3)
+  color "#c98f3c"
+  made by cut
+  // rough: 0.05 mm Kapton plus 0.05 mm removable glue
+  param t = 0.1 mm "Thickness"
+  // Sits 1.18 mm behind the front face.
+  sketch plan on xz(-1.18 mm) { outline = rect(29.55 mm, 105 mm, center: [17.175 mm, 94.9 mm], corner: 0.5 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

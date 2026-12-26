@@ -1,0 +1,13 @@
+partdown 3
+part "Wireless power receiver" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#2a2f35"
+  bought
+  designation "TI BQ51013B, Qi receiver with 5 V output"
+  // rough: package size from memory; it feeds the slow charger, never the cells
+  param t = 1 mm "Thickness"
+  // Sits 1.52 mm behind the front face.
+  sketch plan on xz(-1.52 mm) { outline = rect(4.5 mm, 3.5 mm, center: [-30.95 mm, 21.75 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

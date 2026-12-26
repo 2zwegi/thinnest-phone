@@ -1,0 +1,13 @@
+partdown 3
+part "Microphone" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#c9b27a"
+  bought
+  designation "Analog MEMS microphone, bottom port, 3.5 x 2.7 x 1 mm"
+  // rough: typical size
+  param t = 1 mm "Thickness"
+  // Sits 0.73 mm behind the front face.
+  sketch plan on xz(-0.73 mm) { outline = rect(3.5 mm, 2.7 mm, center: [-32.65 mm, 13.25 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

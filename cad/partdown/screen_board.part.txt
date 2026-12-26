@@ -1,0 +1,12 @@
+partdown 3
+part "Screen board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b52"
+  made by "PCB fabrication" then solder
+  or made by machine
+  param t = 0.3 mm "Thickness"
+  // rough: outline and part places only; the circuit still has to be drawn.
+  sketch plan on xz(-1.22 mm) { outline = rect(15.9 mm, 17 mm, center: [25.15 mm, 27.7 mm], corner: 0.5 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

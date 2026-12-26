@@ -1,0 +1,19 @@
+partdown 3
+part "Screen image" {
+  material "Display image" (density: 1 kg/m3)
+  color "#f4f2ea"
+  made by "Shown on the screen"
+  // why: only a picture of the home screen, not a part to make.
+  sketch ink_plan on xz {
+    net = text("4G", height: 3 mm, font: bold, at: [-28 mm, 153 mm], align: center)
+    cell = rect(6 mm, 3 mm, center: [27.5 mm, 154.5 mm], corner: 0.6 mm)
+    clock = text("14:27", height: 17 mm, font: serif, at: [0, 122 mm], align: center)
+    call = text("Call", height: 6 mm, font: serif, at: [0, 93 mm], align: center)
+    msg = text("SMS", height: 6 mm, font: serif, at: [0, 74 mm], align: center)
+    note = text("Notes", height: 6 mm, font: serif, at: [0, 55 mm], align: center)
+    con = text("Contacts", height: 6 mm, font: serif, at: [0, 36 mm], align: center)
+    rules = repeat(rect(52 mm, 0.4 mm), at: [[0, 106 mm], [0, 86 mm], [0, 67 mm], [0, 48 mm]])
+  }
+  ink = extrude(ink_plan, 0.02 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

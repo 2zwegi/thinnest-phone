@@ -1,0 +1,12 @@
+partdown 3
+part "Module board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b52"
+  made by "PCB fabrication" then solder
+  or made by machine
+  param t = 0.3 mm "Thickness"
+  // rough: outline and part places only; the circuit still has to be drawn.
+  sketch plan on xz(-0.43 mm) { outline = (rect(31.7 mm, 15.7 mm, center: [-19.25 mm, 9.55 mm], corner: [1 mm, 0.3 mm, 0.3 mm, 0.3 mm])) - circle(d: 8.8 mm, center: [-31 mm, 6.6 mm]) - circle(d: 0.9 mm, center: [-32.6 mm, 13.2 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

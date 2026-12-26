@@ -1,0 +1,11 @@
+partdown 3
+part "NFC loop" {
+  material "Flex circuit" (density: 2500 kg/m3)
+  color "#c99a5e"
+  bought
+  designation "NFC flex loop, 32.4 x 17 mm around the coil, 0.1 mm"
+  // rough: made to order, must be tuned beside the steel.
+  sketch plan on xz(-2.6 mm) { loop = rect(32.6 mm, 17.2 mm, center: [0 mm, 27.7 mm], corner: 5.5 mm) - rect(29.3 mm, 16.1 mm, center: [0 mm, 27.7 mm], corner: 5.1 mm) }
+  body = extrude(plan, 0.1 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

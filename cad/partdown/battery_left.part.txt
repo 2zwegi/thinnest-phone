@@ -1,0 +1,13 @@
+partdown 3
+part "Left battery 240 mAh" {
+  material "Li-ion pouch" (density: 2300 kg/m3)
+  color "#5d7f9e"
+  bought
+  designation "Li-ion pouch cell made to order, 3.7 V about 240 mAh, 1.2 x 31.5 x 107 mm, tabs on the short bottom end; both ordered from the battery maker as one tested 1S2P pack"
+  // rough: not a listed size: capacity is scaled by area from the listed 126070 (300 mAh, 1.2 x 60 x 70 mm); the maker must confirm size and 240 mA continuous each
+  param t = 1.2 mm "Thickness"
+  // Sits 1.28 mm behind the front face.
+  sketch plan on xz(-1.28 mm) { outline = rect(31.45 mm, 107 mm, center: [-17.125 mm, 94.9 mm], corner: 1 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

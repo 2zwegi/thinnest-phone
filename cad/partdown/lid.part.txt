@@ -1,0 +1,22 @@
+partdown 3
+part "Battery back" {
+  material "301 stainless, full hard" (density: 7900 kg/m3, modulus: 185000 MPa, yield: 965 MPa)
+  color "#e3bdb6"
+  made by machine
+  or made by laser then machine
+  param skin = 0.5 mm in 0.4..0.55 mm "Thickness"
+  sketch plan on xz(-2.9 mm) { outline = rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & rect(120 mm, 146.9 mm, center: [0 mm, 126.55 mm]) }
+  plate = extrude(plan, skin, down: true)
+  // Breaks the edge that a finger can reach.
+  soft_edge = chamfer(edges(plate.end, plate.sides), 0.15 mm)
+  // Very shallow line filled with black paint, so the outline shows; it adds no thickness.
+  sketch line_plan on xz(-3.35 mm) {
+    outline_line = offset(rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & rect(120 mm, 146.9 mm, center: [0 mm, 126.55 mm]), -0.2 mm) - offset(rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & rect(120 mm, 146.9 mm, center: [0 mm, 126.55 mm]), -1 mm)
+  }
+  black_lines = cut(line_plan, depth: 1 mm)
+  color black_lines.floor "#151515"
+  // Thinned edge that laps over the ledge of the charging window, so neither edge is loose over a cell.
+  sketch lap_plan on xz(-2.9 mm) { lap = rect(120 mm, 4.3 mm, center: [0 mm, 54.15 mm]) }
+  lap = cut(lap_plan, depth: 0.27 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Burst capacitors" {
+  material "Electronics" (density: 2200 kg/m3)
+  color "#c9a14a"
+  bought
+  designation "Ceramic capacitors, about 300 uF in all, 1.0 mm high"
+  // rough: typical size
+  param t = 1 mm "Thickness"
+  // Sits 1.52 mm behind the front face.
+  sketch plan on xz(-1.52 mm) { outline = rect(11.5 mm, 3.2 mm, center: [-27.45 mm, 30.1 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

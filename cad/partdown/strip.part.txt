@@ -1,0 +1,13 @@
+partdown 3
+part "Speaker and supercapacitor strip" {
+  material "Flex circuit" (density: 1700 kg/m3)
+  color "#c98f3c"
+  bought
+  designation "Insulated strip with the low-voltage speaker signal and the supercapacitor supply, in its own channel beside the cell"
+  // rough: never over or under a cell
+  param t = 1 mm "Thickness"
+  // Sits 1.38 mm behind the front face.
+  sketch plan on xz(-1.38 mm) { outline = rect(0.4 mm, 118.6 mm, center: [-33.25 mm, 92.7 mm], corner: 0.15 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

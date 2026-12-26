@@ -1,0 +1,13 @@
+partdown 3
+part "AMOLED touch screen" {
+  material "OLED module" (density: 2400 kg/m3, modulus: 70000 MPa, ultimate: 70 MPa)
+  color "#1d2022"
+  bought
+  designation "6.01 in AMOLED with on-cell touch, 1080 x 2160, CH13721 driver, 70.07 x 142.3 x 0.593 mm"
+  // rough: size is listed by one seller, others list 0.77 to 0.78 mm; whether it is glass or flexible is not confirmed
+  param t = 0.593 mm "Thickness"
+  // Sits 0.13 mm behind the front face.
+  sketch plan on xz(-0.13 mm) { outline = rect(70.07 mm, 142.3 mm, center: [0 mm, 90.35 mm], corner: 0.4 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

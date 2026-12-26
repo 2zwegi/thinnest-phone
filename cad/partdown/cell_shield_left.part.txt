@@ -1,0 +1,13 @@
+partdown 3
+part "Ferrite over the battery end" {
+  material "Ferrite sheet" (density: 4600 kg/m3)
+  color "#3e4245"
+  bought
+  designation "Flexible ferrite sheet 0.1 mm"
+  // rough: meant to keep the charging field out of the end of the cell
+  param t = 0.1 mm "Thickness"
+  // Sits 2.78 mm behind the front face.
+  sketch plan on xz(-2.78 mm) { outline = rect(31.8 mm, 13.8 mm, center: [-17.35 mm, 44.7 mm], corner: 0.4 mm) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

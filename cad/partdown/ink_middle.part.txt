@@ -1,0 +1,11 @@
+partdown 3
+part "Light middle of the ring" {
+  material "Printed ink" (density: 1 kg/m3)
+  color "#f7e6d6"
+  made by "Painted into the shallow lines"
+  // why: only paint, level with the surface, not a part to make.
+  sketch plan on xz(-3.355 mm) { window_side = circle(r: 22.18 mm, center: [0, 27.7 mm]) & offset(rect(70.7 mm, 162.3 mm, center: [0, 82.0 mm], corner: 2.35 mm) & (rect(120 mm, 35.25 mm, center: [0 mm, 35.375 mm]) + rect(56.9 mm, 23 mm, center: [-31.55 mm, 6.5 mm])), -1.02 mm)
+    corner_side = circle(r: 22.18 mm, center: [0, 27.7 mm]) & rect(35.78 mm, 15.18 mm, center: [16.11 mm, 8.79 mm]) }
+  ink = extrude(plan, 0.044 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "4G phone module" {
+  material "Shielded module" (density: 2139 kg/m3)
+  color "#9aa3a8"
+  bought
+  designation "Quectel EG810M-EU, LTE Cat 1 bis with VoLTE, 17.7 x 15.8 x 1.7 mm"
+  // rough: drawn 1.93 mm high: 1.9 mm is its thickest allowed size, plus solder
+  param t = 1.93 mm "Thickness"
+  // Sits 0.73 mm behind the front face.
+  sketch plan on xz(-0.73 mm) { outline = rect(17.7 mm, 15.68 mm, center: [-17.65 mm, 9.56 mm]) }
+  body = extrude(plan, t, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
