@@ -1,0 +1,13 @@
+{
+  "name": "thinnest-phone-viewer",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app.js --bundle --minify --format=iife --legal-comments=eof --outfile=../docs/app.js && cp index.html ../docs/"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,626 @@
+{
+ "title": "Build it",
+ "about": "كيفاش تصنع القطع وتركّبهم",
+ "show": "build",
+ "format": "4.159",
+ "made": {
+  "screen_image.part": "none",
+  "ink_lid.part": "none",
+  "ink_window.part": "none",
+  "ink_cap.part": "none",
+  "ink_middle.part": "none"
+ },
+ "inputs": [
+  "chassis.width = 75 mm",
+  "chassis.depth = 3.4 mm",
+  "chassis.floor = 0.35 mm",
+  "lid.skin = 0.5 mm",
+  "window.skin = 0.5 mm",
+  "board.t = 0.3 mm"
+ ],
+ "buy": [
+  {
+   "name": "كارت تجربة فيها Quectel EG810M-EU",
+   "note": "لازم نفس الـ module: appels بالـ VoLTE وSMS، قبل ما تصنع أي حاجة",
+   "count": 1
+  },
+  {
+   "name": "كارت تجربة ESP32-P4",
+   "note": "تجرّب بيها الـ écran قبل الكل: هي بزوز lanes والـ écran بأربعة",
+   "count": 1
+  },
+  {
+   "name": "alimentation réglable 3.8 V، 3 A",
+   "note": "بـ limite de courant",
+   "count": 1
+  },
+  {
+   "name": "colle OCA طرية 0.1 mm",
+   "note": "للـ écran برك: طرية باش الـ écran ما يتكسرش كي الهيكل يتطوى",
+   "count": 1
+  },
+  {
+   "name": "سكوتش Kapton 0.05 mm",
+   "note": "يعزل الفولاذ من البطارية والسلوك",
+   "count": 1
+  },
+  {
+   "name": "سكوتش double face 0.05 mm",
+   "note": "للبطاريات، من النوع اللي يتنحّى",
+   "count": 1
+  },
+  {
+   "name": "SIM عادية للتجربة، وQR متاع eSIM للتليفون",
+   "count": 1
+  },
+  {
+   "name": "كحول isopropyl 99% وقماشة بلا وبر",
+   "count": 1
+  },
+  {
+   "name": "colle époxy للمعدن والبلاستيك",
+   "note": "لركن الـ antenna",
+   "count": 1
+  },
+  {
+   "name": "كابل antenna رقيق 0.8 mm بـ U.FL، طول 4 cm",
+   "count": 1
+  },
+  {
+   "name": "thermocouple رقيق وthermomètre",
+   "note": "لتجربة السخانة",
+   "count": 1
+  },
+  {
+   "name": "chargeur magnétique Qi certifié بشكل دائرة",
+   "note": "تقريب 5 cm. الـ coil متاعنا صغيرة وما ثبّتناش اللي يشحن مليح، جرّبو قبل ما تصنع",
+   "count": 1
+  },
+  {
+   "name": "colle structurale رقيقة للمعدن",
+   "note": "لقطع الـ magnet في الشباك",
+   "count": 1
+  },
+  {
+   "name": "simulateur de batterie، ولا alimentation تنجم تجبد وتعطي",
+   "note": "لتجربة الشحن بلا بطارية حقيقية",
+   "count": 1
+  },
+  {
+   "name": "دهن rose وأكحل وcrème، رقيق وبلا معدن",
+   "note": "ما تشريش دهن métallisé ولا نوع فيها ألمنيوم: يحبس الشحن والـ 4G",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "pincette بلاستيك",
+  "multimètre",
+  "fer à souder رقيق",
+  "gants ونظّارات حماية"
+ ],
+ "before": [
+  {
+   "title": "خدّم الفكرة على كارت التجربة",
+   "do": "laptop",
+   "note": "حط SIM عادية في الكارت.\nجرّب appel وSMS.\nالـ module هذا 4G برك، بلا 2G: كان الـ appel ما يمشيش بالـ VoLTE في شبكتك، وقّف هنا."
+  },
+  {
+   "title": "خدّم الـ écran على ESP32-P4",
+   "do": "laptop",
+   "note": "الـ écran بأربعة lanes والـ processeur بزوز. كان ما خدمش، لازم écran ولا processeur آخر قبل ما تصنع الهيكل.\nاسأل البائع: السمك الحقيقي (0.59 ولا 0.78 mm)، وهل هو زجاج ولا flexible. خذ الـ flexible كان موجود.\nقيس الاستهلاك والـ écran شاعل، وأعلى courant في appel والريزو ضعيف."
+  },
+  {
+   "title": "جرّب الصوت من ورا الـ écran",
+   "do": "laptop",
+   "note": "لصّق الـ PiezoListen في ظهر الـ écran قبل ما تصنع الهيكل، وجرّب appel.\nاسمع: مفهوم؟ عالي بالكافي؟ اللي بجنبك يسمع معاك؟\nكان الصوت ضعيف، لازم سماعة عادية وشريط لفوق."
+  },
+  {
+   "title": "صمّم الدارات",
+   "do": "laptop",
+   "note": "الشكل والبلايص حاضرين، أما الدارات مازالت ما تصممتش. اعطيهم لمهندس électronique.\nالشحن: récepteur Qi يعطي 5 V، وبعدو chargeur منفصل 200 mA و4.20 V. الـ récepteur ما يتوصلش بالبطارية طول.\nقصّان الشحن électronique على 45 °C، موش 60 °C، وما يشحنش تحت 0 °C، وcapteur ثاني عند الـ coil.\nقطع الـ magnet بجنب الـ coil تنجم تسخن: الـ capteur متاع الـ coil بيناتهم، ولازمو يبعث End Power Transfer للـ chargeur على 48 °C، باش يوقّف الـ chargeur بيدو.\nزيد coupure كاملة كان التليفون يسخن، وlimite électronique لصوت السماعة.\nالسماعة piezo تخدم حتى لـ 24 V: الـ ampli يقعد بجنبها، والسلوك متاعها معزولة وما تتعدّاش بجنب البطارية.\nالبطارية: limite électronique 0.48 A للزوز مع بعضهم، ولا الرقم اللي يعطيه مصنع البطارية، والـ supercapacitor يعطي الـ peaks حتى 2 A.\nالـ capteur بجنب الـ module لازمو يقص الـ appel والشحن كان السخانة فاتت 48 °C.\nخلّي نقاط توصيل باش تعبّي الـ eSIM من الـ PC.\nاطلب قياس SAR في laboratoire، وlimite للصوت بجنب الوذن."
+  },
+  {
+   "title": "اطلب البطارية من مصنع بطاريات",
+   "do": "laptop",
+   "note": "⚠️ ما تلحّمش البطاريات وحدك.\nاطلب pack واحد: زوز بطاريات طوال 1.2 × 31.5 × 107 mm بنفس الـ lot (تقريب 240 mAh الوحدة)، en parallèle، بـ protection board، fusible على كل بطارية، capteur 10k رقيق لاصق على كل بطارية، والـ fusible في عوض 5 mm من البطارية. القياس هذا موش جاهز في السوق: لازم المصنع يقبلو.\nاطلب datasheet فيها: الـ courant المتواصل لكل وحدة، الـ pulse، الشحن على 45 °C، وضغطة 0.35 MPa ولا أكثر على البطارية.\nلازم أوراق IEC 62133-2 وUN 38.3.\nلازم تجي بـ connecteur جاهز، باش ما تلحّم شي بجنب البطارية. المهندس يلقالو بلاصة في الـ board."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "board.part"
+   ],
+   "inputs": [
+    "method = PCB fabrication"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "اطلب الـ boards من مصنع PCB",
+     "note": "السمك: {board.t as length:2}، الأربعة بنفس السمك.\nابعث الشكل STEP مع ملفات الدارة.\nالقطع الكل تتلحّم في four.",
+     "do": {
+      "tool": "none",
+      "does": "PCB fabrication",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "chassis.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "اطلب الـ châssis من atelier CNC",
+     "note": "ابعث الـ STEP. المعدن: acier maraging C300 (1.2709)، يتخدم وبعد يتعمل لو vieillissement، بشهادة متاع المعدن. المعدن العادي يتطوى.\nالـ 17-4 PH يتعوّج في تقريب 40% أقل.\nاسأل الـ atelier قبل: الأرضية {chassis.floor as length:2} رقيقة برشة. كان ما ينجموش، اطلب cadre CNC وtôle soudée laser.\nالمعدن هذا يصدّي: اطلب traitement أكحل يحميه، بلا nickel على خاطر الجلد.\nنحّي كل bavure من بيوت البطاريات والفتحات، ودوّر أطرافهم.\nالأطراف من برّا فيها chanfrein: تثبّت اللي ما تجرحش.\n⚠️ المعدن بيدو فيه nickel: غطّي كل وجه من برّا، واطلب test EN 1811 على خاطر الجلد.",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "+y"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lid.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "اطلب غطا البطارية من atelier CNC",
+     "note": "acier 301 full hard، سمك {lid.skin as length:2}، موش أرق.\nالطرف اللوطاني أرق من الداخل: يركب فوق طرف الشباك باش ما يقعدش سايب فوق البطارية.\nكسّر الأطراف الحادّة الكل، 0.15 mm.",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "-y"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "window.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "اطلب شباك الشحن في G10",
+     "note": "سمك {window.skin as length:2}. لازم G10 ولا FR4: الكربون والمعدن يحبسو الشحن والـ NFC.\nمن برّا فيه بيوت رقاق لقطع الـ magnet: العمق 0.32 mm، ما يفوتش.",
+     "do": {
+      "tool": "cnc_mill",
+      "from": "+y"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "جرّب القطع فارغين",
+   "note": "قبل أي électronique: حط الغطا والشباك وركن الـ antenna في الـ châssis وشوف اللي يدخلو بلا ضغط، وبعد نحّيهم.\nدوّز صبعك على الأطراف الكل: ما لازمهاش تجرح.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "ثبّت القطع على الـ boards",
+   "note": "المصنع يلحّم القطع الكل.\nقص ورقة الـ graphite قد الـ module برك ولصّقها: توصّل الكهرباء، ما لازمهاش تخرج فوق القطع الأخرى.\nقيس بالـ multimètre: ما فماش court-circuit.",
+   "moves": [
+    {
+     "on": "module_board",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "module",
+      "mic",
+      "esim",
+      "heat_sensor",
+      "antenna_plug"
+     ],
+     "on": "module_board",
+     "from": "+y"
+    },
+    {
+     "add": "heat_sheet",
+     "on": "module",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "on": "board",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "qi_chip",
+      "limiter",
+      "charger",
+      "coil_plug",
+      "coils_small",
+      "capacitors",
+      "nfc_tag"
+     ],
+     "on": "board",
+     "from": "+y"
+    },
+    {
+     "on": "screen_board",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "processor",
+      "memory",
+      "screen_plug",
+      "screen_power"
+     ],
+     "on": "screen_board",
+     "from": "+y"
+    },
+    {
+     "on": "amp_board",
+     "up": "+y"
+    },
+    {
+     "add": "amp",
+     "on": "amp_board",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "ادهن بالـ rose والخطوط الكحل",
+   "note": "قبل ما تركّب أي électronique.\nالـ châssis والغطا: دهن رقيق (نوع Cerakote، تقريب 0.02 mm)، ويشيح تحت 250 °C باش الفولاذ ما يضعفش. غطّي بلاصة السكوتش.\nالشباك وركن الـ antenna: دهن بلا معدن. الدهن اللي يلمع métallisé يحبس الشحن والـ antenna.\nالخطوط محفورة 0.05 mm: عبّيهم بالأكحل وامسح الزايد، ووسط الدائرة crème.\nالدهن ينجم يزيد تقريب 0.04 mm في السمك الكل: قيسو بعد ما يشيح.",
+   "moves": [
+    {
+     "on": "window",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "ink_window",
+      "ink_middle"
+     ],
+     "on": "window",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "on": "lid",
+     "up": "+y"
+    },
+    {
+     "add": "ink_lid",
+     "on": "lid",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "on": "cap",
+     "up": "+y"
+    },
+    {
+     "add": "ink_cap",
+     "on": "cap",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "لصّق فولاذ الـ magnet في الشباك",
+   "note": "خمسة قطع acier رقاق مدهونين dorés (دهن، موش طلاء ذهب) يدخلو في بيوتهم في الظهر، على نفس المستوى: ما يزيدو حتى سمك.\nما توصّلهمش ببعضهم: الفراغ بيناتهم يمنع الكهرباء تدور وتسخّن.\nبعد ما تشيح الـ colle، دوّز صبعك: ما لازم حتى طرف خارج.\nجرّب الـ chargeur magnétique فوقهم: يشد؟ كان يشد ضعيف، هذا متوقّع، القطع تغطّي تقريب ثلث الدائرة.",
+   "moves": [
+    {
+     "on": "window",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "grip_a",
+      "grip_b",
+      "grip_c",
+      "grip_d",
+      "grip_e"
+     ],
+     "on": "window",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "لصّق ركن الـ antenna",
+   "note": "لصّق الـ antenna في الركن البلاستيك قبل، وخلّي الكابل يخرج.\nالبس gants وحل الشباك وقت الـ époxy.\nحط époxy على اللسان ودخّلو في الـ châssis.\nخلّيه يشيح نهار كامل.",
+   "moves": [
+    {
+     "add": "lte_antenna",
+     "on": "cap",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "on": "chassis",
+     "up": "+y"
+    },
+    {
+     "add": "cap",
+     "on": "chassis",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "حط الـ vibration والـ supercapacitor",
+   "note": "غلّف الفتحات متاع السلوك بـ Kapton توّا.\nالـ supercapacitor يتركّب فارغ، موش مشحون.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+y"
+    },
+    {
+     "add": "motor",
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "supercap",
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "نزّل الـ boards",
+   "note": "⚠️ لصّق Kapton 0.025 mm تحت كل board قبل: الفولاذ أقل من 0.05 mm عليها.\nبعد ما تنزّلها، قيس اللي ما فماش court-circuit مع الـ châssis.\nالـ module board لوطة، والزوز الأخرين على يمين ويسار بلاصة الـ coil. اربطهم بـ flat cable.\nالـ board الصغيرة متاع السماعة لفوق.\nاربط الـ antenna.",
+   "moves": [
+    {
+     "add": "module_board",
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": [
+      "board",
+      "screen_board"
+     ],
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "link_cable",
+     "on": "board",
+     "from": "+y"
+    },
+    {
+     "add": "amp_board",
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب الـ écran والسماعة",
+   "note": "⚠️ الـ écran رقيق: هزّو من الأطراف وما تطويهش.\nلصّق السماعة الـ piezo في ظهر الـ écran لفوق: هشّة، ما تضغطش عليها في نقطة وحدة.\nدخّل الـ ribbon في الفتحة اللوطة، بلا طية حادّة، والسماعة في الفتحة متاعها.\nالـ colle الطرية، وبعد الـ écran، وبعد الورقة السوداء على الواجهة الكل.",
+   "moves": [
+    {
+     "on": "screen",
+     "up": "+y"
+    },
+    {
+     "add": "piezo",
+     "on": "screen",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "on": "chassis",
+     "up": "-y"
+    },
+    {
+     "add": "screen_glue",
+     "on": "chassis",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "screen",
+     "on": "screen_glue",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": [
+      "film",
+      "screen_image"
+     ],
+     "on": "screen",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "شعّلو بلا بطارية",
+   "note": "alimentation: 3.8 V. ابدا بـ limite 0.3 A وبلا appel.\nكان كل شي عادي، اطلع وجرّب الـ écran، appel وSMS، بعيد على وذنك.\nقيس: الـ appel يقص على 48 °C، والبطارية ما يتجبدش منها أكثر من 0.48 A.\nكان حاجة تسخن فيسع، طفّي وفتّش على السبب.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "لصّق الـ coil",
+   "note": "ورقة الـ ferrite، وبعدها الـ coil. النحاس يشوف للظهر.\nالـ ferrite لازمها تفوت الـ coil من كل جهة: مصنوعة باش تبعّد السخانة على الفولاذ اللي قدّام.\nالـ capteur يقعد بين الـ coil وقطع الـ magnet.\nقبل ما تحط البطارية: بـ simulateur de batterie، قيس courant الشحن 200 mA، وسخّن كل capteur وثبّت اللي الشحن يقص على 45 °C.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+y"
+    },
+    {
+     "add": "shield",
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": [
+      "coil",
+      "coil_sensor",
+      "nfc_antenna"
+     ],
+     "on": "shield",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "حط البطاريات في بيوتهم",
+   "note": "⚠️ قبل البطاريات الحقيقية: حط قطع فارغة بنفس القياس، وجرّب الطيّ والطيحة وضغطة 250 N على قرص 30 mm. كان الغطا يتنحّى ولا البيت يتعوّج، وقّف.\nما تطويهمش، ما تثقبهمش، وما تستعملش أداة معدن.\nغلّف الحيوط وتحت الـ protection board بـ Kapton قبل: المعدن مكشوف.\nقيس كل بطارية: كان أكبر من 1.2 × 31.5 × 107 mm، ما تركّبهاش.\nالـ capteur لازم يمس طرف البطارية.\nالشريط متاع الصوت يقعد في القناة متاعو في الجنب، ما يتعدّاش فوق بطارية ولا تحتها.\nما تربطهمش توّا.",
+   "moves": [
+    {
+     "add": [
+      "tape_left",
+      "tape_right"
+     ],
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": [
+      "battery_left",
+      "pack_strip_left",
+      "fuse_left",
+      "cell_sensor_left",
+      "protection"
+     ],
+     "on": "tape_left",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": [
+      "battery_right",
+      "pack_strip_right",
+      "fuse_right",
+      "cell_sensor_right"
+     ],
+     "on": "tape_right",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "strip",
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "الـ foam، وبعد ركّب connecteur البطارية",
+   "note": "حط الـ foam فوق كل بطارية: يفرّق الضغطة ويخلّي بلاصة كان تنتفخ. ما تبدّلوش بحاجة أقسى.\nثبّت الـ + والـ − بالـ multimètre، وبعد ركّب الـ connecteur، بلا لحام.\nما تشحنش توّا: تجربة السخانة تجي والظهر مسكّر.",
+   "moves": [
+    {
+     "add": "foam_left",
+     "on": "battery_left",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "foam_right",
+     "on": "battery_right",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "سكّر الظهر",
+   "note": "لصّق الـ ferrite من داخل الشباك، والـ Kapton من داخل الغطا.\nتأكد اللي ما فماش سلك فوق البطارية.\nلصّق السكوتش على الدور الكل، وبعد الشباك والغطا.\nكان الغطا ما ينزلش وحدو، ما تغصبوش: حل وشوف.\nالغطا يركب فوق طرف الشباك: لصّق الطرف هذا زادة.",
+   "moves": [
+    {
+     "on": "window",
+     "up": "-y"
+    },
+    {
+     "add": [
+      "cell_shield_left",
+      "cell_shield_right"
+     ],
+     "on": "window",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "on": "lid",
+     "up": "-y"
+    },
+    {
+     "add": [
+      "lid_liner_left",
+      "lid_liner_right"
+     ],
+     "on": "lid",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "on": "chassis",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "lid_tape",
+      "window_tape"
+     ],
+     "on": "chassis",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "window",
+     "on": "window_tape",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "lid",
+     "on": "lid_tape",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "التجربة الأخيرة",
+   "note": "حط thermocouples على الظهر: فوق كل بطارية، على قطع الـ magnet، على طرف الغطا الفولاذ، عند الـ coil وفوق الـ module.\nاشحن شحنة كاملة على حاجة ما تتحرقش، وعاود والتليفون مزحّل 5 لـ 8 mm لجهة البطارية، ومرة بالـ chargeur magnétique شادد. وقّف كان البطارية فاتت 45 °C ولا الظهر 48 °C.\nجرّب appel طويل والريزو ضعيف، بعيد على وذنك.\nخلّي مختص électronique يثبّت البطارية والشحن، واستنى نتيجة الـ SAR، قبل ما تحطو في جيبك ولا على وذنك.\nما تطويش التليفون وما تقعدش عليه وما تحطوش في الجيب الوراني.\nكان الظهر يترفع ولا البطارية تنتفخ: وقّف الاستعمال والشحن. ما تضغطش عليها وما تثقبهاش، حطها البرّة بعيد على حاجة تتحرق، وهزّها لبلاصة تجمع البطاريات.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "-y"
+    }
+   ],
+   "show": [
+    "chassis"
+   ]
+  }
+ ]
+}

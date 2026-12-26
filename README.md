@@ -6,6 +6,12 @@
 
 ![Front, back, angled and side views](images/views.png)
 
+## See it in 3D
+
+**[Open the 3D page](https://2zwegi.github.io/thinnest-phone/)**: turn the phone, take it apart, try it, build it step by step and watch it bend.
+
+[![The phone taken apart](images/open.png)](https://2zwegi.github.io/thinnest-phone/)
+
 ## The goal
 
 Be thinner than any phone we know of.
@@ -60,7 +66,8 @@ The parts are in [docs/parts.md](docs/parts.md) and the build order is in [docs/
 | `cad/step/` | the whole phone and the main parts, for any CAD program |
 | `cad/stl/` | the main parts as meshes, good for a 3D-printed mock-up |
 | `cad/partdown/` | the editable source of every part (Partdown text, from Claude's 3D Builds) |
-| `docs/` | parts, build order, safety |
+| `docs/` | parts, build order, safety, and the 3D page |
+| `viewer/` | source of the 3D page: run `npm install`, then `npm run build` |
 
 ## Help wanted
 

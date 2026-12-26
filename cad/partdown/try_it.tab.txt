@@ -1,0 +1,743 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "illustrated",
+ "grips": {
+  "design": {
+   "kind": "edge",
+   "at": [
+    "all.xmax - 7 mm",
+    "1.6 mm",
+    "45 mm"
+   ],
+   "from": [
+    1,
+    0,
+    -0.5
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "dead": {
+   "kind": "edge",
+   "at": [
+    "-30 mm",
+    0,
+    "4 mm"
+   ],
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "big": {
+   "kind": "edge",
+   "at": [
+    "-30 mm",
+    0,
+    "4 mm"
+   ],
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "puck": {
+   "kind": "edge",
+   "at": [
+    "26 mm",
+    0,
+    "3 mm"
+   ],
+   "from": [
+    1,
+    0,
+    -0.3
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "sounds": {
+  "ping": [
+   {
+    "wave": "sine",
+    "t": [
+     0
+    ],
+    "for": "0.12 s",
+    "frequency": "880 Hz",
+    "level": [
+     0.15,
+     0
+    ]
+   },
+   {
+    "wave": "sine",
+    "t": [
+     "0.13 s"
+    ],
+    "for": "0.2 s",
+    "frequency": "1320 Hz",
+    "level": [
+     0.15,
+     0
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "جاك appel",
+   "place": "desk",
+   "duration": "9 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "160 mm <= all.zsize <= 180 mm",
+    "2.8 mm <= all.ysize <= 3.6 mm"
+   ],
+   "design": {
+    "at": [
+     0,
+     0,
+     "15 mm"
+    ],
+    "turn": [
+     "-18 deg",
+     0,
+     0
+    ]
+   },
+   "camera": {
+    "from": [
+     "12 deg",
+     "11 deg"
+    ],
+    "at": [
+     "60 mm",
+     "40 mm",
+     "95 mm"
+    ],
+    "span": "540 mm"
+   },
+   "props": {
+    "base": {
+     "fixed": true,
+     "material": "Aluminum",
+     "at": [
+      0,
+      "22 mm",
+      "3 mm"
+     ],
+     "shapes": [
+      {
+       "box": [
+        "80 mm",
+        "90 mm",
+        "6 mm"
+       ],
+       "round": "3 mm"
+      }
+     ]
+    },
+    "rest": {
+     "fixed": true,
+     "material": "Aluminum",
+     "at": [
+      "design",
+      0,
+      "all.ymax + 2.7 mm",
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "shapes": [
+      {
+       "box": [
+        "56 mm",
+        "5 mm",
+        "112 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "51 mm"
+       ],
+       "round": "2 mm"
+      }
+     ]
+    },
+    "lip": {
+     "fixed": true,
+     "material": "Rubber",
+     "at": [
+      "design",
+      0,
+      "3.5 mm",
+      "-3.2 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "shapes": [
+      {
+       "box": [
+        "56 mm",
+        "13 mm",
+        "6 mm"
+       ],
+       "round": "1 mm"
+      },
+      {
+       "box": [
+        "56 mm",
+        "3 mm",
+        "10 mm"
+       ],
+       "at": [
+        0,
+        "-5.5 mm",
+        "2 mm"
+       ],
+       "round": "1 mm"
+      }
+     ]
+    },
+    "light": {
+     "at": [
+      0,
+      "-22.8 mm",
+      "3 mm"
+     ],
+     "shapes": [
+      {
+       "box": [
+        "14 mm",
+        "1 mm",
+        "1.6 mm"
+       ],
+       "finish": "glow",
+       "color": "#35d07f"
+      }
+     ],
+     "fixed": true
+    },
+    "laptop": {
+     "model": "laptop",
+     "at": [
+      "265 mm",
+      "70 mm",
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "-14 deg"
+     ]
+    },
+    "dead": {
+     "model": "phone",
+     "at": [
+      "-125 mm",
+      "-10 mm",
+      "1 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "20 deg"
+     ]
+    },
+    "mug": {
+     "model": "mug",
+     "at": [
+      "-170 mm",
+      "150 mm",
+      0
+     ]
+    },
+    "w1": {
+     "on": "design",
+     "at": [
+      0,
+      "1.6 mm",
+      "all.zmax + 9 mm"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-14 mm",
+         0,
+         0
+        ],
+        [
+         "-7.700000000000001 mm",
+         0,
+         "5.04 mm"
+        ],
+        [
+         0,
+         0,
+         "7.0 mm"
+        ],
+        [
+         "7.700000000000001 mm",
+         0,
+         "5.04 mm"
+        ],
+        [
+         "14 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "4 mm",
+       "finish": "glow",
+       "color": "#2fc6a4",
+       "ghost": true
+      }
+     ]
+    },
+    "w2": {
+     "on": "design",
+     "at": [
+      0,
+      "1.6 mm",
+      "all.zmax + 16 mm"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-27 mm",
+         0,
+         0
+        ],
+        [
+         "-14.850000000000001 mm",
+         0,
+         "9.719999999999999 mm"
+        ],
+        [
+         0,
+         0,
+         "13.5 mm"
+        ],
+        [
+         "14.850000000000001 mm",
+         0,
+         "9.719999999999999 mm"
+        ],
+        [
+         "27 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "4 mm",
+       "finish": "glow",
+       "color": "#2fc6a4",
+       "ghost": true
+      }
+     ]
+    },
+    "w3": {
+     "on": "design",
+     "at": [
+      0,
+      "1.6 mm",
+      "all.zmax + 23 mm"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-40 mm",
+         0,
+         0
+        ],
+        [
+         "-22.0 mm",
+         0,
+         "14.399999999999999 mm"
+        ],
+        [
+         0,
+         0,
+         "20.0 mm"
+        ],
+        [
+         "22.0 mm",
+         0,
+         "14.399999999999999 mm"
+        ],
+        [
+         "40 mm",
+         0,
+         0
+        ]
+       ],
+       "d": "4 mm",
+       "finish": "glow",
+       "color": "#2fc6a4",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.3 s",
+     "push": [
+      "design",
+      0,
+      "0.1 mm",
+      "55 mm"
+     ],
+     "force": [
+      0,
+      "0.8 N",
+      0
+     ],
+     "button": "خلّيه يصوني"
+    },
+    {
+     "t": "1 s",
+     "for": "0.3 s",
+     "change": "w1",
+     "opacity": 1
+    },
+    {
+     "t": "1.3 s",
+     "for": "0.3 s",
+     "change": "w2",
+     "opacity": 1
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.3 s",
+     "change": "w3",
+     "opacity": 1,
+     "sound": "ping"
+    },
+    {
+     "t": "3.4 s",
+     "for": "1.4 s",
+     "carry": "design",
+     "to": [
+      "-55 mm",
+      "-60 mm",
+      "72 mm"
+     ],
+     "turn": [
+      "-8 deg",
+      0,
+      "-65 deg"
+     ],
+     "hold": "1.4 s",
+     "button": "شوف قداش رقيق"
+    },
+    {
+     "t": "5.9 s",
+     "for": "1.6 s",
+     "carry": "design",
+     "to": [
+      0,
+      "-0.5 mm",
+      "16.5 mm"
+     ],
+     "turn": [
+      "-18 deg",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "اشحنو بالـ magnet",
+   "place": "desk",
+   "duration": "7 s",
+   "expect": [
+    "design on floor",
+    "puck on chassis"
+   ],
+   "inputs": [
+    "160 mm <= all.zsize <= 170 mm",
+    "3.2 mm <= all.ysize <= 3.6 mm"
+   ],
+   "design": {
+    "at": [
+     0,
+     "70 mm",
+     "0.3 mm"
+    ],
+    "turn": [
+     "90 deg",
+     0,
+     0
+    ]
+   },
+   "camera": {
+    "from": [
+     "18 deg",
+     "38 deg"
+    ],
+    "at": [
+     "20 mm",
+     "0 mm",
+     "10 mm"
+    ],
+    "span": "380 mm"
+   },
+   "props": {
+    "puck": {
+     "at": [
+      "110 mm",
+      "-60 mm",
+      "0.3 mm"
+     ],
+     "mass": "60 g",
+     "shapes": [
+      {
+       "lathe": [
+        [
+         "28 mm",
+         0
+        ],
+        [
+         "28 mm",
+         "4.6 mm"
+        ],
+        [
+         "27 mm",
+         "5.2 mm"
+        ],
+        [
+         0,
+         "5.2 mm"
+        ]
+       ]
+      }
+     ]
+    },
+    "glow": {
+     "on": "design",
+     "at": [
+      0,
+      "all.ymax + 6 mm",
+      "27.7 mm"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "box": [
+        "10 mm",
+        "0.6 mm",
+        "10 mm"
+       ],
+       "round": "0.3 mm",
+       "finish": "glow",
+       "color": "#35d07f",
+       "ghost": true
+      }
+     ]
+    },
+    "mug": {
+     "model": "mug",
+     "at": [
+      "-170 mm",
+      "120 mm",
+      0
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.6 s",
+     "carry": "puck",
+     "to": [
+      0,
+      "42.3 mm",
+      "all.ysize + 0.8 mm"
+     ],
+     "button": "قرّب الـ chargeur"
+    },
+    {
+     "t": "2.4 s",
+     "for": "0.3 s",
+     "change": "glow",
+     "opacity": 1,
+     "sound": "ping"
+    }
+   ]
+  },
+  {
+   "title": "ابعث نومروك بالـ NFC",
+   "place": "dining_table",
+   "duration": "6 s",
+   "expect": [
+    "design on floor"
+   ],
+   "inputs": [
+    "160 mm <= all.zsize <= 180 mm",
+    "2.8 mm <= all.ysize <= 3.6 mm"
+   ],
+   "design": {
+    "at": [
+     "-85 mm",
+     "-75 mm",
+     "all.ymax + 0.3 mm"
+    ],
+    "turn": [
+     "-90 deg",
+     0,
+     0
+    ]
+   },
+   "camera": {
+    "from": [
+     "14 deg",
+     "30 deg"
+    ],
+    "at": [
+     "5 mm",
+     "25 mm",
+     "20 mm"
+    ],
+    "span": "400 mm"
+   },
+   "props": {
+    "big": {
+     "model": "phone",
+     "at": [
+      "75 mm",
+      "100 mm",
+      "0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ]
+    },
+    "card": {
+     "on": "big",
+     "at": [
+      0,
+      "-8 mm",
+      "8.6 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180 deg"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "box": [
+        "58 mm",
+        "46 mm",
+        "1 mm"
+       ],
+       "round": "0.4 mm",
+       "color": "#2fa58c",
+       "finish": "glow",
+       "text": "Contact ✓",
+       "ink": "#ffffff",
+       "ghost": true
+      }
+     ]
+    },
+    "coffee": {
+     "model": "mug",
+     "at": [
+      "-185 mm",
+      "110 mm",
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "150 deg"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.4 s",
+     "carry": "design",
+     "to": [
+      "75 mm",
+      "-85 mm",
+      "38 mm"
+     ],
+     "turn": [
+      "-96 deg",
+      0,
+      0
+     ],
+     "hold": "1.4 s",
+     "button": "قرّبو من تليفون آخر"
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.3 s",
+     "change": "card",
+     "opacity": 1,
+     "sound": "ping"
+    },
+    {
+     "t": "3 s",
+     "for": "1.5 s",
+     "carry": "design",
+     "to": [
+      "-85 mm",
+      "-75 mm",
+      "all.ymax + 1.5 mm"
+     ],
+     "turn": [
+      "-90 deg",
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
