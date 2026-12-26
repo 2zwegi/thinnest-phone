@@ -71,10 +71,6 @@ The parts are in [docs/parts.md](docs/parts.md) and the build order is in [docs/
 
 Open an issue to say what you tried, including what failed.
 
-## بالتونسي
-
-فكرة متاع أرق تليفون في الدنيا: 3.4 مم، appels، SMS، eSIM، notes، NFC وشحن wireless برك. مازال رسمة، ما تصنعش. الملفات مفتوحة: خوذ، بدّل، وصلّح معانا.
-
 ## License
 
 [CERN-OHL-P-2.0](LICENSE). Use, change, make and sell it, and keep the notices. It comes with **no warranty**.
