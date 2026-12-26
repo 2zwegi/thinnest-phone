@@ -151,7 +151,7 @@ function bendFrame(now){
 
 /* ---------- tabs ---------- */
 const TABS={explore,try:tryit,build,bend:()=>bend('bend'),back:()=>bend('bend_other')};
-function open(t){if(!TABS[t])t='explore';bent=null;reset();document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));TABS[t]();cur=t;history.replaceState(null,'','#'+t);size()}
+function open(t){if(!TABS[t])t='explore';bent=null;reset();document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));TABS[t]();cur=t;try{history.replaceState(null,'','#'+t)}catch{}size()}
 let cur='explore';
 document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>open(b.dataset.tab));
 
